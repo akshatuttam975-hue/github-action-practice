@@ -23,10 +23,9 @@ jobs:
 
   # Job 2: Build
   build:
-    needs: [code]
+    needs: code
     name: Build Application
     runs-on: ubuntu-latest
-    needs: code
 
     steps:
       - name: Build Using Docker
@@ -34,10 +33,9 @@ jobs:
 
   # Job 3: Test
   test:
-    needs: [build]
+    needs: build
     name: Run Test Cases
     runs-on: ubuntu-latest
-    needs: build
 
     steps:
       - name: Running Test Cases
@@ -45,10 +43,9 @@ jobs:
 
   # Job 4: Deploy
   deploy:
-    needs: [build,test]
+    needs: [build, test]
     name: Deploy Application
     runs-on: ubuntu-latest
-    needs: test
 
     steps:
       - name: Deploying the Application
