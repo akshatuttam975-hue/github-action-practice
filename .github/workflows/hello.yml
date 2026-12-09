@@ -1,15 +1,37 @@
-# Workflow
-name: Hello
 
-# on tells when the workflow should run
+
+# Workflow Name
+name: Hello DevOps Workflow
+
+# Trigger
 on:
- workflow_dispatch:
+  workflow_dispatch:
 
-# Job tells when workflow should do
+# Jobs
 jobs:
-  # 1st job(give indentation)
   say-hello:
-    runs-on: ubuntu latest
+    name: Hello DevOps Engineer
+    runs-on: ubuntu-latest
+
     steps:
-      - name: hello to everyone
-        run: echo "hello friends"
+      # Step 1: Checkout Repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Display Hello Message
+      - name: Hello Everyone
+        run: echo "Hello Friends! Welcome to DevOps."
+
+      # Step 3: Check Linux Version
+      - name: Check Linux Version
+        run: |
+          echo "Checking Linux Environment"
+          uname -a
+
+      # Step 4: Display Current Date
+      - name: Current Date and Time
+        run: date
+
+      # Step 5: Workflow Success Message
+      - name: Success Message
+        run: echo "GitHub Actions Workflow Executed Successfully!"
