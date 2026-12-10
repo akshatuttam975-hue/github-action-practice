@@ -3,6 +3,9 @@
 
 name = "Akshat"
 
+if return == 0
+return go
+
 print("Hello, Friends!")
 print("Welcome to Python Programming")
 print("My name is", name)
