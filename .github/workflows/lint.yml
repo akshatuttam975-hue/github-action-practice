@@ -6,6 +6,8 @@ on:
     paths:
       - '**.py'
 
+  workflow_dispatch:
+
 jobs:
   code:
     runs-on: ubuntu-latest
@@ -13,6 +15,11 @@ jobs:
     steps:
       - name: Checkout/Clone the code
         uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Install linter
         run: pip install ruff
