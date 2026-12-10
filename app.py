@@ -1,4 +1,4 @@
-
+# This code is from run before the py file push
 # Simple Python Program
 
 name = "Akshat"
